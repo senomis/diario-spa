@@ -10,7 +10,7 @@ quasi sempre da smartphone. **Rispondere all'utente in italiano.**
 - Guida utente: `guida.html` (linkata dall'app e dalla pagina di accesso)
 - Installazione e amministrazione: `README.md`
 - Progetto "fratello" con la stessa impostazione: Canti per la messa
-  (`C:\Users\SimonePajaro\ClaudeTestApp`, repo `senomis/canti-per-la-messa`). I due progetti
+  (`/home/simone/dev/canti-per-la-messa`, repo `senomis/canti-per-la-messa`). I due progetti
   hanno **repository e progetti Supabase separati**: non mescolarli.
 
 ## Architettura
@@ -38,7 +38,7 @@ quasi sempre da smartphone. **Rispondere all'utente in italiano.**
 | `supabase/schema.sql` | schema completo, **già eseguito in produzione** |
 | `google-apps-script/Calendario.gs` | script del calendario (copia di riferimento: quello vero vive su script.google.com) |
 | `google-apps-script/appsscript.json` | manifest dello script (fuso orario Europe/Rome, V8) |
-| `serve.ps1` | server statico locale in PowerShell (`-Port 8081`) |
+| `serve.ps1` | server statico locale in PowerShell (`-Port 8081`), dal vecchio ambiente Windows: su Linux si usa `python3 -m http.server` |
 
 ### Database (tabelle `public`)
 
@@ -93,10 +93,11 @@ quasi sempre da smartphone. **Rispondere all'utente in italiano.**
 
 ## Come lavorare su questo progetto
 
-- **Ambiente Windows**: niente Node né Python. Git, PowerShell 5.1, Git Bash sì. La CLI `gh`
-  non è installata.
-- Provare in locale con `serve.ps1 -Port 8081` su `http://localhost:8081/?demo` (dati di
-  esempio, non si toccano quelli veri). Il codice di Apps Script si può controllare nel browser
+- **Ambiente Linux** (dal 16/12/2026; prima era Windows): shell bash, `git`, `python3` e la CLI
+  `gh` disponibili; Node non installato.
+- Provare in locale con `python3 -m http.server 8081 --bind 127.0.0.1` (configurazione
+  `diario-spa` in `.claude/launch.json`, che non è nel repository) su
+  `http://localhost:8081/?demo` (dati di esempio, non si toccano quelli veri). Il codice di Apps Script si può controllare nel browser
   con `new Function(...)` e stub di `Session`/`Utilities`.
 - **Pubblicare** = commit + `git push origin main`; GitHub Pages aggiorna in 1–2 minuti.
 - **A ogni rilascio di JS/CSS aggiornare la versione `?v=AAAA.MM.GG`** in tutti gli indirizzi dei
@@ -107,8 +108,7 @@ quasi sempre da smartphone. **Rispondere all'utente in italiano.**
   Canti, poi ripulito). **Pubblicare solo dopo la sua conferma.**
 - Lo script Apps Script vero sta nell'account Google dell'utente: dopo una modifica a
   `Calendario.gs` l'utente deve ricopiarlo su script.google.com.
-- **Commit**: messaggi in italiano, con riga `Co-Authored-By`. Con virgolette nel messaggio usare
-  `git commit -F <file>` (PowerShell 5.1 rovina le virgolette passate a git).
+- **Commit**: messaggi in italiano, con riga `Co-Authored-By`.
 - **Stile del codice**: italiano nei commenti e nei testi, funzioni piccole, nessun framework.
 
 ## Preferenze dell'utente
